@@ -63,8 +63,10 @@ func GotAttacked():
 		get_tree().get_first_node_in_group("WhiteBack").color= Color(255.0, 255.0, 255.0, 0)
 		laugh.ActivateLaughBlock()
 		fightHandler.HideAttackPanel()
-		await get_tree().create_timer(1, false).timeout # will change once demo finished
-		get_tree().change_scene_to_file("res://Scenes/EndTitle.tscn")
+		await get_tree().create_timer(2, false).timeout
+		TweenUtils.tweenAlpha(laugh,0,0.3,TweenUtils.Ease.linear).finished.connect(func():
+			laugh.queue_free())
+		PlayDialogue(["يسطا","انت كنت بتحسبني بموت بذا السهولة ؟"], "arabic")
 		return
 	tw = TweenUtils.tweenX(get_node("SpriteHolder"),-60,0.6,TweenUtils.Ease.OutCirc)
 	tw.finished.connect(func():

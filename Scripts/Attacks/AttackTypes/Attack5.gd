@@ -40,8 +40,13 @@ func BanderSpawnAt():
 
 func BanderBallSpawner(pos,scal,toMov,rot = 0):
 	var ball = load("res://Scripts/Projectiles/BanderBall/BanderBall.tscn").instantiate()
-	ball.damageT = 2
-	ball.cooldown = 0.01
+	if !FightHandler.nerf:
+		ball.damageT = 2
+		ball.cooldown = 0.01
+	else:
+		ball.damageT = 50
+		ball.cooldown = 0.5
+		ball.isNerf = true
 	ball.mov = toMov
 	ball.rotat = rot
 	add_child(ball)

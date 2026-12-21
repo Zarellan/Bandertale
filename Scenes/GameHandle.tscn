@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://bciwj75tku38q" path="res://Sprites/FightUI/Attack/panel2.png" id="24_pa3o0"]
 [ext_resource type="Texture2D" uid="uid://x44cmvg7ou4o" path="res://Sprites/SansBody/SansBod.png" id="24_s4vx5"]
 [ext_resource type="PackedScene" uid="uid://d8vd3rnpyrod" path="res://Prefabs/DialogueBubble/dialogue_bubble.tscn" id="26_ur07v"]
+[ext_resource type="FontFile" uid="uid://dg54d04brkmi1" path="res://Fonts/PixelAE-Regular.ttf" id="30_mefb2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8o65p"]
 size = Vector2(33.507874, 31.683182)
@@ -1394,18 +1395,23 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(22, 411)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Name" unique_id=959289793]
-offset_top = -14.0
-offset_right = 93.0
-offset_bottom = 14.0
+offset_left = 15.0
+offset_top = -22.0
+offset_right = 80.0
+offset_bottom = 24.0
 pivot_offset_ratio = Vector2(0, 0.5)
-theme_override_font_sizes/normal_font_size = 26
-text = "Cream"
+theme_override_fonts/normal_font = ExtResource("30_mefb2")
+theme_override_font_sizes/normal_font_size = 15
+text = "متعب ايس
+كريم"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=1257399980]
 
 [node name="BlackBack" type="ColorRect" parent="Canvas" unique_id=1865928486]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

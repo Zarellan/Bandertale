@@ -24,7 +24,8 @@ func _ready() -> void:
 	whenStart = clamp(whenStart,0.3,4)
 	await get_tree().create_timer(whenStart, false).timeout
 	GlobalAudio.PlayOneShot("res://Sounds/ProjectileSounds/gasterblaster/blast2.wav")
-	GlobalAudio.PlayOneShot("res://Sounds/ProjectileSounds/gasterblaster/blast4.ogg")
+	if PLayerPrefs.GetPref("BanderScream",true):
+		GlobalAudio.PlayOneShot("res://Sounds/ProjectileSounds/gasterblaster/blast4.ogg")
 	BlastStart()
 	TweenUtils.tweenX(sprite,-1400.0,timeDuration,TweenUtils.Ease.InSine)
 	TweenUtils.tweenAlpha(self,0,timeDuration,TweenUtils.Ease.linear)

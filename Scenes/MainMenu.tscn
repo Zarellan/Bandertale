@@ -3,14 +3,24 @@
 [ext_resource type="Script" uid="uid://d2f12tuyhlmi2" path="res://Scripts/MainMenu/MainMenu.gd" id="1_853f1"]
 [ext_resource type="Texture2D" uid="uid://ci56dwrjb3mqy" path="res://Sprites/Title/Screenshot 2026-09-27 140259.png" id="1_tt5f1"]
 [ext_resource type="Script" uid="uid://2eutr1bkgnrr" path="res://Scripts/MainMenu/StartButton.gd" id="3_8saeu"]
-[ext_resource type="Script" uid="uid://cvnh34wsmjxs2" path="res://Scripts/MainMenu/NerfButton.gd" id="4_ghw46"]
+[ext_resource type="Script" uid="uid://cx1xfmnvipyyp" path="res://Scripts/MainMenu/OptionButton.gd" id="4_koqhg"]
 [ext_resource type="Texture2D" uid="uid://bh0df63oqjd1h" path="res://Sprites/Soul.png" id="5_df05h"]
+[ext_resource type="Texture2D" uid="uid://k2r7uc41je4x" path="res://Sprites/MainMenu/Untitled_11-21-2026_04-52-36_1.png" id="6_8um5k"]
+[ext_resource type="Script" uid="uid://b01m4jsf2h1k0" path="res://Scripts/MainMenu/Options.gd" id="7_xim88"]
+[ext_resource type="Script" uid="uid://h877syfflsxk" path="res://Scripts/MainMenu/Options/Vsync.gd" id="8_koqhg"]
+[ext_resource type="Script" uid="uid://doftfohfnwdvi" path="res://Scripts/MainMenu/Options/SoundTrackVolume.gd" id="9_cmrfp"]
+[ext_resource type="Script" uid="uid://kcvne86i7600" path="res://Scripts/MainMenu/Options/AudioVolume.gd" id="10_loo7a"]
+[ext_resource type="Script" uid="uid://cvnh34wsmjxs2" path="res://Scripts/MainMenu/Options/NerfButton.gd" id="11_8e205"]
+[ext_resource type="Script" uid="uid://c33nn5aq0jcar" path="res://Scripts/MainMenu/Options/FloatingArrow.gd" id="11_fh7cp"]
+[ext_resource type="Texture2D" uid="uid://docjoi0vskgdi" path="res://Sprites/MainMenu/Options/arrow.png" id="11_rrcx7"]
+[ext_resource type="Script" uid="uid://wsvo1eof6vyo" path="res://Scripts/MainMenu/Options/BanderScream.gd" id="12_8e205"]
 
-[node name="MainMenu" type="Node2D" unique_id=1213081881 node_paths=PackedStringArray("bandertaleImage", "menu", "buttons", "soul")]
+[node name="MainMenu" type="Node2D" unique_id=1213081881 node_paths=PackedStringArray("optionNode", "bandertaleImage", "menu", "buttons", "soul")]
 script = ExtResource("1_853f1")
+optionNode = NodePath("Options")
 bandertaleImage = NodePath("BandertaleLogo")
 menu = NodePath("Menu")
-buttons = [NodePath("Menu/Start"), NodePath("Menu/Nerf")]
+buttons = [NodePath("Menu/Start"), NodePath("Menu/Options")]
 soul = NodePath("Menu/Soul")
 
 [node name="BandertaleLogo" type="Sprite2D" parent="." unique_id=501493089]
@@ -24,7 +34,7 @@ texture = ExtResource("1_tt5f1")
 modulate = Color(1, 1, 1, 0)
 
 [node name="Start" type="Node2D" parent="Menu" unique_id=1359698895 node_paths=PackedStringArray("colorRect", "canv")]
-position = Vector2(250, 168)
+position = Vector2(250, 242)
 scale = Vector2(1.035, 1.035)
 script = ExtResource("3_8saeu")
 colorRect = NodePath("../../CanvasLayer/ColorRect")
@@ -41,24 +51,26 @@ text = "Start"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
-[node name="Nerf" type="Node2D" parent="Menu" unique_id=1533624131 node_paths=PackedStringArray("text")]
-position = Vector2(250.00002, 264)
+[node name="Options" type="Node2D" parent="Menu" unique_id=1533624131 node_paths=PackedStringArray("options")]
+position = Vector2(250.00002, 338)
 scale = Vector2(1.035, 1.035)
-script = ExtResource("4_ghw46")
-text = NodePath("RichTextLabel")
+script = ExtResource("4_koqhg")
+options = NodePath("../../Options")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Menu/Nerf" unique_id=24397170]
+[node name="RichTextLabel" type="RichTextLabel" parent="Menu/Options" unique_id=24397170]
 offset_left = 30.0
 offset_top = -20.0
-offset_right = 137.0
+offset_right = 283.09177
 offset_bottom = 20.0
 pivot_offset_ratio = Vector2(0, 0.5)
 theme_override_font_sizes/normal_font_size = 39
-text = "Nerf"
+text = "Options"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Soul" type="Sprite2D" parent="Menu" unique_id=683686373 groups=["Soul"]]
 modulate = Color(1, 0, 0, 1)
@@ -67,25 +79,186 @@ position = Vector2(250, 161)
 texture = ExtResource("5_df05h")
 region_rect = Rect2(-24.855837, 22.467594, 0, 0.07627678)
 
-[node name="Hint" type="Node2D" parent="." unique_id=671208004 groups=["Hint"]]
-modulate = Color(1, 1, 1, 0)
-position = Vector2(338, 380)
-scale = Vector2(1.375, 1.375)
+[node name="Decor1" type="Sprite2D" parent="Menu" unique_id=1862780799]
+position = Vector2(320, 274)
+scale = Vector2(0.61816406, 0.46484375)
+texture = ExtResource("6_8um5k")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Hint" unique_id=595491631]
-offset_left = -243.63637
-offset_top = -10.181824
-offset_right = 215.99992
-offset_bottom = 69.81818
+[node name="Decor2" type="Sprite2D" parent="Menu" unique_id=2116104550]
+position = Vector2(320, 172)
+scale = Vector2(0.61816406, 0.56249994)
+texture = ExtResource("6_8um5k")
+flip_v = true
+
+[node name="Options" type="Node2D" parent="." unique_id=870699085 node_paths=PackedStringArray("mainmenuNode", "soul", "options", "hintText", "upSpr", "downSpr")]
+position = Vector2(0, -480)
+script = ExtResource("7_xim88")
+mainmenuNode = NodePath("..")
+soul = NodePath("Soul2")
+options = [NodePath("V-sync"), NodePath("Sountrack"), NodePath("Audio"), NodePath("Nerf"), NodePath("BanderScream")]
+hintText = NodePath("Hint/RichTextLabel")
+upSpr = NodePath("Up/Sprite2D")
+downSpr = NodePath("Down/Sprite2D")
+
+[node name="ColorRect" type="ColorRect" parent="Options" unique_id=1929448857]
+offset_right = 642.0
+offset_bottom = 481.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="V-sync" type="Node2D" parent="Options" unique_id=1074303499 node_paths=PackedStringArray("text")]
+position = Vector2(100, 45)
+scale = Vector2(1.035, 1.035)
+script = ExtResource("8_koqhg")
+text = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/V-sync" unique_id=1400451619]
+offset_left = 30.0
+offset_top = -20.0
+offset_right = 339.13043
+offset_bottom = 20.0
 pivot_offset_ratio = Vector2(0, 0.5)
-theme_override_font_sizes/normal_font_size = 19
-text = "Makes the attacks 3 times weaker
-
-this option is made for people who value their sanity"
+theme_override_font_sizes/normal_font_size = 39
+text = "V-sync
+"
 fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Sountrack" type="Node2D" parent="Options" unique_id=1760673283 node_paths=PackedStringArray("text")]
+position = Vector2(100, 45)
+scale = Vector2(1.035, 1.035)
+script = ExtResource("9_cmrfp")
+text = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Sountrack" unique_id=1631118786]
+offset_left = 30.0
+offset_top = -20.0
+offset_right = 444.13043
+offset_bottom = 20.0
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_font_sizes/normal_font_size = 39
+text = "SoundTrack:
+"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Audio" type="Node2D" parent="Options" unique_id=714486327 node_paths=PackedStringArray("text")]
+position = Vector2(100, 45)
+scale = Vector2(1.035, 1.035)
+script = ExtResource("10_loo7a")
+text = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Audio" unique_id=722274454]
+offset_left = 30.0
+offset_top = -20.0
+offset_right = 442.19806
+offset_bottom = 20.0
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_font_sizes/normal_font_size = 39
+text = "SoundTrack:
+"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Nerf" type="Node2D" parent="Options" unique_id=1731229926 node_paths=PackedStringArray("text")]
+position = Vector2(100, 45)
+scale = Vector2(1.035, 1.035)
+script = ExtResource("11_8e205")
+text = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Nerf" unique_id=2135730020]
+offset_left = 30.0
+offset_top = -20.0
+offset_right = 442.19806
+offset_bottom = 20.0
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_font_sizes/normal_font_size = 39
+text = "Nerf"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BanderScream" type="Node2D" parent="Options" unique_id=1408782010 node_paths=PackedStringArray("text")]
+position = Vector2(100, 45)
+scale = Vector2(1.035, 1.035)
+script = ExtResource("12_8e205")
+text = NodePath("RichTextLabel")
+keyToChange = "BanderScream"
+defaultValue = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/BanderScream" unique_id=1704555825]
+offset_left = 30.0
+offset_top = -20.0
+offset_right = 442.19806
+offset_bottom = 20.0
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_font_sizes/normal_font_size = 39
+text = "Bander Scream"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Soul2" type="Sprite2D" parent="Options" unique_id=936227280 groups=["Soul"]]
+modulate = Color(1, 0, 0, 1)
+texture_filter = 1
+position = Vector2(250, 161)
+texture = ExtResource("5_df05h")
+region_rect = Rect2(-24.855837, 22.467594, 0, 0.07627678)
+
+[node name="Hint" type="Node2D" parent="Options" unique_id=249174785]
+position = Vector2(6, 280)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/Hint" unique_id=1320199513]
+offset_top = 8.0
+offset_right = 626.0
+offset_bottom = 157.0
+theme_override_font_sizes/normal_font_size = 28
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Up" type="Node2D" parent="Options" unique_id=1918986702]
+position = Vector2(0, 25)
+script = ExtResource("11_fh7cp")
+float_speed = 5.0
+isUp = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Options/Up" unique_id=1855753225]
+texture_filter = 1
+position = Vector2(32, 20)
+texture = ExtResource("11_rrcx7")
+
+[node name="Down" type="Node2D" parent="Options" unique_id=771100976]
+position = Vector2(0, 205)
+script = ExtResource("11_fh7cp")
+float_speed = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Options/Down" unique_id=1378426348]
+texture_filter = 1
+position = Vector2(37, 58)
+rotation = 3.1415927
+texture = ExtResource("11_rrcx7")
+
+[node name="ExitInfo" type="Node2D" parent="Options" unique_id=920081410]
+position = Vector2(140, 455)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options/ExitInfo" unique_id=1036197478]
+offset_left = 1.0
+offset_top = -12.0
+offset_right = 379.0
+offset_bottom = 20.0
+theme_override_font_sizes/normal_font_size = 31
+text = "Press X or Esc to leave"
+fit_content = true
+scroll_active = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1410184004]
 
@@ -96,3 +269,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true

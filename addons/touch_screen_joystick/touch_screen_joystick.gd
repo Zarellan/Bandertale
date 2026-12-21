@@ -248,19 +248,19 @@ func move_knob(event_pos : Vector2) -> void:
 func trigger_actions() -> void:
 	if not use_input_actions: return
 	
-	var direction := get_direction().normalized()
-	
-	if direction.x < 0.0:
+	var raw := get_direction().normalized()
+	var direction := Vector2(sign(raw.x),sign(raw.y))
+	if raw.x < -0.3:
 		Input.action_release(action_right)
 		Input.action_press(action_left, -direction.x)
-	elif direction.x > 0.0:
+	elif raw.x > 0.3:
 		Input.action_release(action_left)
 		Input.action_press(action_right, direction.x)
 	
-	if direction.y < 0.0:
+	if raw.y < -0.3:
 		Input.action_release(action_down)
 		Input.action_press(action_up, -direction.y)
-	elif direction.y > 0.0:
+	elif raw.y > 0.3:
 		Input.action_release(action_up)
 		Input.action_press(action_down, direction.y)
 

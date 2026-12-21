@@ -18,7 +18,8 @@ var fightSystemHandle = [
 	"lang":"arabic"},
 	{"attack":"res://Scripts/Attacks/AttackTypes/Attack4.gd",
 	"BoxDialogue":"yep[wait,0.5] you still didn't understand what he is trying to say",
-	"enemyToPlayDiag":["تميس بلاستر[func,ChangeBanderFace,bander face 4][func,ChangeBanderBody,84]"," [func,ChangeBanderFace,banderitax face 3][func,ChangeBanderBody,5]او بندر بلاستر"]},
+	"enemyToPlayDiag":["[func,ChangeBanderFace,bander face 4][func,ChangeBanderBody,84]تميس بلاستر"," [func,ChangeBanderFace,banderitax face 3][func,ChangeBanderBody,5]او بندر بلاستر"],
+	"lang":"arabic"},
 	{"attack":"res://Scripts/Attacks/AttackTypes/Attack5.gd",
 	"BoxDialogue":"bander feels confident with his approach",
 	"enemyToPlayDiag":["yep [wait,0.5] [func,ChangeBanderFace,bander face 4][func,ChangeBanderBody,82]he is dead"]},
@@ -33,7 +34,16 @@ var fightSystemHandle = [
 	"enemyToPlayDiag":["رجعلي البطاطا الأكلتها"],
 	"lang":"arabic"},
 ]
-
+var fightSystemHandle2 = [
+	{"attack":"res://Scripts/Attacks/AttackTypes/Attack9.gd",
+	"BoxDialogue":"you felt regret of your action[speed,0.5]...[speed,0.04]yet you don't =)",
+	"enemyToPlayDiag":["نخش في الجلد نخش"],
+	"lang":"arabic"},
+	{"attack":"res://Scripts/Attacks/AttackTypes/Attack10.gd",
+	"BoxDialogue":"you felt regret of your action[speed,0.5]...[speed,0.04]yet you don't =)",
+	"enemyToPlayDiag":["نخش في الجلد نخش2"],
+	"lang":"arabic"},
+	]
 var enemyDialogueToPlay = []
 @export var enemy:Enemy
 
@@ -74,10 +84,13 @@ var firstAttackSpec:bool = false #I was stuck so I used hardcode method
 var fighted = false
 var mercyOption = false
 var dialogueStart = true
+static var checkPoint = false
+var firstAttackCheckpoint = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	PhoneControls.set_camera_limits(soul.get_node("GameCamera"),0, -10000000, 640, 480)
 	HealSoul(0)
+	blackBack.visible = true
 	TweenUtils.tweenCustom(self,blackBack.color.a,0,0.3,TweenUtils.Ease.linear,func(val):
 		blackBack.color.a = val)
 	enemy.headSpr.texture = load("res://Sprites/BanderHead/banderitax face 3.png")
@@ -89,8 +102,22 @@ func _ready() -> void:
 	await get_tree().create_timer(1,false).timeout
 	enemy.PlayDialogue(["سلام عليكم"],"arabic","")
 	GlobalAudio.PlayOneShot("res://Sounds/BanderVoices/bander salam.ogg")
+	if (checkPoint):
+		CheckPoint()
 	pass # Replace with function body.
+var dialogueStart2 = false
 
+func CheckPoint():
+	fightSystemHandle = fightSystemHandle2
+	turns = 0
+	mercyOption = false
+	fighted = false
+	firstAttackSpec = true
+	att = true
+	dialogueStart = false
+	dialogueStart2 = true
+	firstAttackCheckpoint = true
+	checkPoint = true
 
 @export var textDig:TextAdv
 
@@ -163,8 +190,15 @@ func MainChoices(inc:int):
 var st = "res://Scripts/Attacks/AttackTypes/AttackTest.gd"
 var att = false
 func EnemyDialogueStart(): #always start when ending player turn
-	if (turns == 7): # for demo only
-		return
+	if (turns == 7 && !checkPoint): # for demo only
+		if fighted:
+			CheckPoint()
+			return
+		else:
+			SetTurn(false)
+			boxText.visible = true
+			textDig.startDialogue("[shake=50]THIS IS YOUR CHANCE",0.06,"res://Sounds/Dialogues/Text2.wav", 4)
+			return
 	if (fighted && att):
 		turns += 1
 	att = true
@@ -197,6 +231,13 @@ func EnemyDialogueEnd():
 		ForceStartAttack("res://Scripts/Attacks/AttackTypes/FirstAttack.gd")
 		dialogueStart = false
 		return
+	if (dialogueStart2):
+		enemy.anim.play("Idle")
+		ChangeBanderFace("BanderMoon")
+		box.visible = true
+		GlobalSoundtrack.PlaySoundtrack("res://Soundtrack/deltarune megalovania.ogg")
+		ForceStartAttack("res://Scripts/Attacks/AttackTypes/Attack9.gd")
+		dialogueStart2 = false
 	if (mercyOption):
 		SetTurn(false)
 		boxText.visible = true
@@ -210,7 +251,10 @@ func EnemyDialogueEnd():
 		enemy.anim.play("Idle")
 		GlobalSoundtrack.PlaySoundtrack("res://Soundtrack/deltarune megalovania.ogg")
 	else:
-		StartAttacking()
+		if (!firstAttackCheckpoint):
+			StartAttacking()
+		else:
+			firstAttackCheckpoint = false
 
 func RestForWar():
 	mercyOption = true
@@ -365,9 +409,11 @@ func DamageSoul(damageValue:int,cooldownDam:float = 0.05):
 	if (health <= 0):
 		GameOver()
 	return true
+
 func GameOver():
 	get_tree().paused = true
-	GameOverScript.heartPos = get_viewport().get_camera_2d().get_canvas_transform() * soul.global_position
+	var raw_pos: Vector2 = get_viewport().get_canvas_transform() * soul.global_position
+	GameOverScript.heartPos = PhoneControls.to_game_screen_pos(raw_pos)
 	GameOverScript.heartColor = soul.soulSprite.self_modulate
 	GlobalSoundtrack.stop()
 	await get_tree().create_timer(0.4, true).timeout
