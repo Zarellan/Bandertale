@@ -36,11 +36,15 @@ var fightSystemHandle = [
 ]
 var fightSystemHandle2 = [
 	{"attack":"res://Scripts/Attacks/AttackTypes/Attack9.gd",
-	"BoxDialogue":"you felt regret of your action[speed,0.5]...[speed,0.04]yet you don't =)",
+	"BoxDialogue":"COME ON WE THOUGHT WE GOT HIM",
 	"enemyToPlayDiag":["نخش في الجلد نخش"],
 	"lang":"arabic"},
 	{"attack":"res://Scripts/Attacks/AttackTypes/Attack10.gd",
-	"BoxDialogue":"you felt regret of your action[speed,0.5]...[speed,0.04]yet you don't =)",
+	"BoxDialogue":"ok[speed,0.5]...[speed,0.04]he got us there",
+	"enemyToPlayDiag":["نخش في الجلد نخش2"],
+	"lang":"arabic"},
+	{"attack":"res://Scripts/Attacks/AttackTypes/Attack11.gd",
+	"BoxDialogue":"COME ON WE THOUGHT WE GOT HIM",
 	"enemyToPlayDiag":["نخش في الجلد نخش2"],
 	"lang":"arabic"},
 	]
@@ -84,7 +88,7 @@ var firstAttackSpec:bool = false #I was stuck so I used hardcode method
 var fighted = false
 var mercyOption = false
 var dialogueStart = true
-static var checkPoint = false
+static var checkPoint = true
 var firstAttackCheckpoint = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -102,6 +106,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1,false).timeout
 	enemy.PlayDialogue(["سلام عليكم"],"arabic","")
 	GlobalAudio.PlayOneShot("res://Sounds/BanderVoices/bander salam.ogg")
+	#ForceStartAttack("res://Scripts/Attacks/AttackTypes/Attack11.gd")
 	if (checkPoint):
 		CheckPoint()
 	pass # Replace with function body.
@@ -143,10 +148,14 @@ func SetTurn(shouldAttack):
 		isMain = true
 		MainChoices(0)
 		soul.FightEnd()
-		TweenUtils.tweenCustom(self,box.box_size,Vector2(590.97,155.1),0.3,TweenUtils.Ease.OutCirc,func(val):
-			box.box_size = val)
-		TweenUtils.tweenX(box,325.0,0.3,TweenUtils.Ease.OutCirc)
-		TweenUtils.tweenY(box,307.0,0.3,TweenUtils.Ease.OutCirc)
+		if (!attackData.instantBoxMove):
+			TweenUtils.tweenCustom(self,box.box_size,Vector2(590.97,155.1),0.3,TweenUtils.Ease.OutCirc,func(val):
+				box.box_size = val)
+			TweenUtils.tweenX(box,325.0,0.3,TweenUtils.Ease.OutCirc)
+			TweenUtils.tweenY(box,307.0,0.3,TweenUtils.Ease.OutCirc)
+		else:
+			box.box_size = Vector2(590.97,155.1)
+			box.position = Vector2(325,307)
 		soul.visible = true
 	else:
 		boxText.visible = false
@@ -190,7 +199,7 @@ func MainChoices(inc:int):
 var st = "res://Scripts/Attacks/AttackTypes/AttackTest.gd"
 var att = false
 func EnemyDialogueStart(): #always start when ending player turn
-	if (turns == 7 && !checkPoint): # for demo only
+	if (turns == (fightSystemHandle.size()-1) && !checkPoint): # for demo only
 		if fighted:
 			CheckPoint()
 			return
@@ -236,7 +245,7 @@ func EnemyDialogueEnd():
 		ChangeBanderFace("BanderMoon")
 		box.visible = true
 		GlobalSoundtrack.PlaySoundtrack("res://Soundtrack/deltarune megalovania.ogg")
-		ForceStartAttack("res://Scripts/Attacks/AttackTypes/Attack9.gd")
+		ForceStartAttack(fightSystemHandle[0]["attack"])
 		dialogueStart2 = false
 	if (mercyOption):
 		SetTurn(false)
@@ -268,7 +277,7 @@ func RestForWar():
 func HideAttackPanel():
 	buttons[0].attackPanel.visible = false
 func EndDefense(incTurn:bool = false):
-	if (turns == 7):
+	if (turns == (fightSystemHandle.size()-1)):
 		RestForWar()
 		return
 	SetTurn(false)

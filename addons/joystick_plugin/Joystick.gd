@@ -14,7 +14,7 @@ extends Control
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	var source := preload("res://addons/joystick_plugin/Joystick.tscn").instantiate()
+	var source := preload("res://addons/joystick_plugin/joystick.tscn").instantiate()
 	duplicate_children(source, self)
 	queue_redraw()
 

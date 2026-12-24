@@ -11,15 +11,17 @@ func _ready() -> void:
 	boxSize = Vector2(400.0,170)
 	attackTimer = 18
 
+func PrepareAttack():
+	instantBoxMove = true
 func StartAttack():
 	super._ready()
 	super.StartAttack()
-	await get_tree().create_timer(0.3, false).timeout
-	#TeleportBox(Vector2(200,200),Vector2(200,170),attack1)
+	#await get_tree().create_timer(0.3, false).timeout
+	TeleportBox(Vector2(200,200),Vector2(200,170),attack1)
 	#TeleportBox(Vector2(400,300), Vector2(400.0,170), attack2)
 	#TeleportBox(Vector2(300,300), Vector2(400.0,170), attack3)
-	TeleportBox(Vector2(325.0,307.0), Vector2(350.0,150), attack4)
-	await get_tree().create_timer(6, false).timeout
+	#TeleportBox(Vector2(325.0,307.0), Vector2(350.0,150), attack4)
+	#await get_tree().create_timer(6, false).timeout
 	pass
 
 func _process(delta: float) -> void:
@@ -103,6 +105,7 @@ func attack3():
 	spikeArr2.clear()
 
 	TeleportBox(Vector2(325.0,307.0), Vector2(350.0,150), attack4)
+const trickBlock = preload("res://Prefabs/LaughingBlock/LaughingBlock.tscn")
 func attack4():
 	fightHandler.soul.ChangeSoulType(fightHandler.soul.SoulType.blue)
 	fightHandler.soul.ChangeSoulDirection(fightHandler.soul.Direction.down)
@@ -110,6 +113,18 @@ func attack4():
 	fightHandler.soul.position = fightHandler.box.position
 	fightHandler.soul.position.y = fightHandler.box.GetDownCorner()-fightHandler.box.border_size
 	SpawnBanderBlast(4,Vector2(400,fightHandler.box.GetDownCorner()-30),Vector2(-0.35,0.35),0,0.8,0.7)
+	var block = trickBlock.instantiate()
+	add_child(block)
+	block.global_position = Vector2(fightHandler.box.global_position.x,fightHandler.box.GetDownCorner()-80)
+	block.defPosition = block.global_position
+	block.scale = Vector2(1.5,1.5)
+	await get_tree().create_timer(2, false).timeout
+	fightHandler.blackBack.color.a = 1
+	await get_tree().create_timer(0.3, false).timeout
+	fightHandler.blackBack.color.a = 0
+	instantBoxMove = true
+	EndTurn()
+	#block.ActivateLaughBlock()
 	pass
 func SpawnBanderBlast(dist:float,pos:Vector2,scal:Vector2,rot:float = 0, dur:float = 0.8, whenStart = 1):
 	var band = load("res://Prefabs/BanderBlaster/bander_blaster.tscn").instantiate()
@@ -222,6 +237,6 @@ func MountainSpikesCol4():
 
 func EndTurn():
 	TweenUtils.tweenY(fightHandler.enemy,205.0,0.3,TweenUtils.Ease.OutCirc)
-	lava.queue_free()
+	#lava.queue_free()
 	super.EndTurn()
-	fightHandler.soul.get_node("FirePartic").emitting = false
+	#fightHandler.soul.get_node("FirePartic").emitting = false
